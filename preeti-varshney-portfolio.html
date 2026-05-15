@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Preeti Varshney – R&D Director & Innovator</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5EDD8;
+    --ink: #0E0C09;
+    --ink-soft: #2A2620;
+    --cream: #FAF7F2;
+    --warm-mid: #6B5E4A;
+    --accent: #8B3A2F;
+    --line: rgba(201,168,76,0.25);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.18s ease;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 56px;
+    background: linear-gradient(to bottom, rgba(14,12,9,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(2px);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.3s, color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+    transform-origin: left;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 120px 56px 80px;
+  }
+
+  .hero-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .hbc1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    animation: float1 8s ease-in-out infinite;
+  }
+  .hbc2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(139,58,47,0.1) 0%, transparent 70%);
+    bottom: 0; left: -80px;
+    animation: float2 10s ease-in-out infinite;
+  }
+
+  @keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-30px,20px)} }
+  @keyframes float2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(20px,-30px)} }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 60px;
+    align-items: center;
+    max-width: 1200px;
+    width: 100%;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-line { width: 48px; height: 1px; background: var(--gold); }
+  .hero-eyebrow span {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 7vw, 6.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--cream);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold-light);
+    display: block;
+  }
+
+  .hero-title {
+    margin-top: 20px;
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--warm-mid);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s forwards;
+  }
+
+  .hero-desc {
+    margin-top: 32px;
+    max-width: 520px;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: rgba(250,247,242,0.65);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s forwards;
+  }
+
+  .hero-cta {
+    margin-top: 44px;
+    display: flex;
+    gap: 20px;
+    opacity: 0;
+    animation: fadeUp 0.9s 1s forwards;
+  }
+
+  .btn-gold {
+    padding: 14px 36px;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    border: 1px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+    transition: color 0.35s;
+  }
+  .btn-gold::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    transform: translateX(-101%);
+    transition: transform 0.35s ease;
+  }
+  .btn-gold:hover { color: var(--gold); }
+  .btn-gold:hover::before { transform: translateX(0); }
+  .btn-gold span { position: relative; z-index: 1; }
+
+  .btn-ghost {
+    padding: 14px 36px;
+    background: transparent;
+    color: var(--cream);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    border: 1px solid rgba(250,247,242,0.2);
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-avatar {
+    width: 300px; height: 380px;
+    position: relative;
+    opacity: 0;
+    animation: fadeLeft 1s 0.5s forwards;
+    flex-shrink: 0;
+  }
+  .avatar-frame {
+    width: 100%; height: 100%;
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(139,58,47,0.05));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .avatar-initials {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem;
+    font-weight: 300;
+    color: var(--gold);
+    opacity: 0.35;
+    letter-spacing: 0.1em;
+  }
+  .avatar-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(14,12,9,0.6) 100%);
+  }
+  .avatar-decor {
+    position: absolute;
+    bottom: -12px; right: -12px;
+    width: 60px; height: 60px;
+    border-right: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+  }
+  .avatar-decor2 {
+    position: absolute;
+    top: -12px; left: -12px;
+    width: 60px; height: 60px;
+    border-left: 1px solid var(--gold);
+    border-top: 1px solid var(--gold);
+  }
+
+  /* Stats strip */
+  .stats-strip {
+    background: rgba(201,168,76,0.06);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 36px 56px;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.2s forwards;
+  }
+  .stat {
+    flex: 1;
+    max-width: 220px;
+    text-align: center;
+    padding: 0 32px;
+    border-right: 1px solid var(--line);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--warm-mid);
+    margin-top: 8px;
+    display: block;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 56px; position: relative; z-index: 1; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 64px;
+  }
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    opacity: 0.5;
+    letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+  }
+  .section-divider {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    margin-bottom: 10px;
+  }
+
+  /* ── EXPERTISE ── */
+  #expertise { background: var(--ink); }
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+  .expertise-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--line);
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s, border-color 0.4s;
+    cursor: default;
+  }
+  .expertise-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .expertise-card:hover { background: rgba(201,168,76,0.05); border-color: rgba(201,168,76,0.4); }
+  .expertise-card:hover::before { transform: scaleX(1); }
+  .exp-icon {
+    width: 42px; height: 42px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    color: var(--gold);
+    transition: background 0.4s;
+  }
+  .expertise-card:hover .exp-icon { background: rgba(201,168,76,0.1); }
+  .exp-title {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--cream);
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+  .exp-desc {
+    font-size: 0.78rem;
+    color: rgba(250,247,242,0.45);
+    line-height: 1.65;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: linear-gradient(135deg, rgba(201,168,76,0.04) 0%, transparent 50%);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .about-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.4;
+    border-left: 2px solid var(--gold);
+    padding-left: 32px;
+  }
+  .about-quote cite {
+    display: block;
+    margin-top: 20px;
+    font-style: normal;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .about-text p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(250,247,242,0.65);
+    margin-bottom: 18px;
+  }
+  .about-orgs {
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .org-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.78rem;
+    color: var(--cream);
+    letter-spacing: 0.06em;
+  }
+  .org-dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── AWARDS ── */
+  #awards { background: var(--ink-soft); }
+  .awards-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .awards-intro {
+    position: sticky;
+    top: 120px;
+  }
+  .awards-big-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem;
+    font-weight: 300;
+    color: var(--gold);
+    opacity: 0.15;
+    line-height: 1;
+    display: block;
+  }
+  .awards-intro p {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: rgba(250,247,242,0.55);
+    margin-top: 16px;
+  }
+  .awards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .award-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: start;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--line);
+    transition: padding-left 0.3s ease;
+  }
+  .award-item:first-child { border-top: 1px solid var(--line); }
+  .award-item:hover { padding-left: 16px; }
+  .award-icon-wrap {
+    width: 48px; height: 48px;
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .award-category {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .award-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+  .award-desc {
+    font-size: 0.8rem;
+    color: rgba(250,247,242,0.45);
+    margin-top: 8px;
+    line-height: 1.6;
+  }
+
+  /* ── IMPACT ── */
+  #impact { background: var(--ink); }
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+  }
+  .impact-card {
+    background: rgba(255,255,255,0.015);
+    border: 1px solid var(--line);
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .impact-card.featured {
+    background: rgba(201,168,76,0.06);
+    border-color: rgba(201,168,76,0.3);
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .impact-tag {
+    display: inline-block;
+    padding: 5px 14px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .impact-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+  .impact-body {
+    font-size: 0.85rem;
+    color: rgba(250,247,242,0.55);
+    line-height: 1.75;
+  }
+  .impact-pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .pillar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.82rem;
+    color: rgba(250,247,242,0.7);
+  }
+  .pillar-bar {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .pillar-bar::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--gold);
+    animation: barSlide 2s 1.5s forwards ease-out;
+  }
+  @keyframes barSlide { to { left: 0; } }
+
+  /* ── CONTACT / FOOTER ── */
+  #contact {
+    background: var(--ink-soft);
+    border-top: 1px solid var(--line);
+    text-align: center;
+    padding: 100px 56px;
+  }
+  .contact-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .contact-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .contact-heading em { font-style: italic; color: var(--gold-light); }
+  .contact-sub {
+    font-size: 0.9rem;
+    color: rgba(250,247,242,0.5);
+    margin-bottom: 48px;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  footer {
+    background: var(--ink);
+    border-top: 1px solid var(--line);
+    padding: 28px 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer p { font-size: 0.72rem; color: rgba(250,247,242,0.3); letter-spacing: 0.08em; }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    opacity: 0.5;
+    letter-spacing: 0.14em;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+  /* ── Keyframes ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(24px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { gap: 20px; }
+    section { padding: 72px 24px; }
+    #hero { padding: 100px 24px 60px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-avatar { width: 200px; height: 260px; margin: 0 auto; }
+    .stats-strip { padding: 28px 24px; flex-wrap: wrap; gap: 24px; }
+    .stat { border-right: none; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+    .expertise-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .awards-layout { grid-template-columns: 1fr; }
+    .awards-intro { position: static; }
+    .impact-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+    .impact-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--ink); }
+  ::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.4); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">P · Varshney</div>
+  <ul class="nav-links">
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#contact">Connect</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-circle hbc1"></div>
+  <div class="hero-bg-circle hbc2"></div>
+
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="hero-line"></div>
+        <span>R&D Director &amp; Technology Innovator</span>
+      </div>
+      <h1 class="hero-name">
+        Preeti<br><em>Varshney</em>
+      </h1>
+      <p class="hero-title">AI · IoT · Smart Energy · Industrial Innovation · Social Impact</p>
+      <p class="hero-desc">
+        A visionary leader bridging corporate R&D excellence with entrepreneurial impact — driving innovation that transforms industries and empowers communities.
+      </p>
+      <div class="hero-cta">
+        <a href="#about" class="btn-gold"><span>Discover Story</span></a>
+        <a href="#contact" class="btn-ghost">Get In Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-avatar">
+      <div class="avatar-decor2"></div>
+      <div class="avatar-frame">
+        <div class="avatar-initials">PV</div>
+      </div>
+      <div class="avatar-decor"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat">
+    <span class="stat-num">100<sup style="font-size:1.8rem">+</sup></span>
+    <span class="stat-label">Awards &amp; Recognitions</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">3</span>
+    <span class="stat-label">Organizations Founded</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">8</span>
+    <span class="stat-label">Domains of Expertise</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">∞</span>
+    <span class="stat-label">Social Impact Reach</span>
+  </div>
+</div>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Areas of Expertise</h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="expertise-grid">
+    <div class="expertise-card reveal">
+      <div class="exp-icon">🤖</div>
+      <div class="exp-title">Artificial Intelligence</div>
+      <div class="exp-desc">Developing intelligent systems and AI-driven solutions that redefine the boundaries of automation and decision-making.</div>
+    </div>
+    <div class="expertise-card reveal" style="transition-delay:0.1s">
+      <div class="exp-icon">📡</div>
+      <div class="exp-title">Internet of Things</div>
+      <div class="exp-desc">Architecting connected ecosystems that enable smart, responsive environments across industries.</div>
+    </div>
+    <div class="expertise-card reveal" style="transition-delay:0.2s">
+      <div class="exp-icon">⚡</div>
+      <div class="exp-title">Smart Energy &amp; Power Electronics</div>
+      <div class="exp-desc">Engineering next-generation energy systems combining efficiency, intelligence, and sustainability.</div>
+    </div>
+    <div class="expertise-card reveal" style="transition-delay:0.3s">
+      <div class="exp-icon">🔧</div>
+      <div class="exp-title">Embedded Systems</div>
+      <div class="exp-desc">Designing robust firmware and hardware solutions at the frontier of computing and physical systems.</div>
+    </div>
+    <div class="expertise-card reveal" style="transition-delay:0.15s">
+      <div class="exp-icon">🏭</div>
+      <div class="exp-title">Industrial Automation</div>
+      <div class="exp-desc">Transforming production with cutting-edge automation technologies that elevate quality and efficiency.</div>
+    </div>
+    <div class="expertise-card reveal" style="transition-delay:0.25s">
+      <div class="exp-icon">📊</div>
+      <div class="exp-title">Six Sigma Optimization</div>
+      <div class="exp-desc">Applying data-driven methodologies to eliminate waste and achieve operational excellence.</div>
+    </div>
+    <div class="expertise-card reveal" style="transition-delay:0.35s">
+      <div class="exp-icon">🚀</div>
+      <div class="exp-title">Product Innovation</div>
+      <div class="exp-desc">From concept to market — leading product lifecycle with strategic vision and executional precision.</div>
+    </div>
+    <div class="expertise-card reveal" style="transition-delay:0.4s">
+      <div class="exp-icon">🎯</div>
+      <div class="exp-title">R&D Leadership</div>
+      <div class="exp-desc">Building and leading high-performance research teams that translate ideas into industry-defining technologies.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Professional Identity</h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="about-grid">
+    <div class="reveal-left">
+      <blockquote class="about-quote">
+        "Technology is the bridge between what is possible and what is meaningful — I build that bridge."
+        <cite>— Preeti Varshney</cite>
+      </blockquote>
+    </div>
+    <div class="reveal">
+      <div class="about-text">
+        <p>
+          Preeti Varshney is an Indian R&D Director, technology innovator, entrepreneur, and social impact leader with a distinguished career spanning AI, IoT, power electronics, smart energy systems, and industrial innovation.
+        </p>
+        <p>
+          Having worked with global leaders including <strong style="color:var(--cream)">Samsung</strong>, she has consistently operated at the intersection of deep technical expertise and strategic leadership, driving transformative outcomes across research, product innovation, and technology strategy.
+        </p>
+        <p>
+          Her work is united by a singular vision: deploying advanced technology not just for industry growth, but for meaningful societal transformation.
+        </p>
+      </div>
+
+      <div class="about-orgs">
+        <p style="font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;">Associated Organizations</p>
+        <div class="org-tag"><span class="org-dot"></span> Core System Technologies Pvt. Ltd.</div>
+        <div class="org-tag"><span class="org-dot"></span> Motivus Innovation Networks Pvt. Ltd.</div>
+        <div class="org-tag"><span class="org-dot"></span> Swarn Yug Foundation (NGO)</div>
+        <div class="org-tag"><span class="org-dot"></span> Samsung</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Awards &amp; Recognition</h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="awards-layout">
+    <div class="awards-intro reveal-left">
+      <span class="awards-big-num">100+</span>
+      <p>National and international recognitions affirming Preeti's extraordinary contributions across technology, entrepreneurship, research, leadership, and social impact.</p>
+    </div>
+
+    <div class="awards-list">
+      <div class="award-item reveal">
+        <div class="award-icon-wrap">🏆</div>
+        <div>
+          <div class="award-category">Recent Honour · 2024</div>
+          <div class="award-name">Advaita Award</div>
+          <div class="award-desc">Recognizing unparalleled excellence in technology innovation and leadership at the national level.</div>
+        </div>
+      </div>
+      <div class="award-item reveal" style="transition-delay:0.1s">
+        <div class="award-icon-wrap">👑</div>
+        <div>
+          <div class="award-category">Entrepreneurship</div>
+          <div class="award-name">Women Entrepreneurship Award</div>
+          <div class="award-desc">Celebrating outstanding achievement in building technology-driven enterprises that create lasting societal value.</div>
+        </div>
+      </div>
+      <div class="award-item reveal" style="transition-delay:0.2s">
+        <div class="award-icon-wrap">⭐</div>
+        <div>
+          <div class="award-category">Overall Achievement</div>
+          <div class="award-name">Overall Excellence Award</div>
+          <div class="award-desc">A holistic recognition of her impact across corporate leadership, innovation, research, and social contribution.</div>
+        </div>
+      </div>
+      <div class="award-item reveal" style="transition-delay:0.3s">
+        <div class="award-icon-wrap">🔬</div>
+        <div>
+          <div class="award-category">Research &amp; Development</div>
+          <div class="award-name">100+ National &amp; International Recognitions</div>
+          <div class="award-desc">A career-spanning portfolio of awards from distinguished bodies across technology innovation, R&D excellence, and social impact initiatives.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Social Impact &amp; Entrepreneurship</h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="impact-grid">
+    <div class="impact-card featured reveal">
+      <div>
+        <div class="impact-tag">Mission-Driven Leadership</div>
+        <h3 class="impact-title">Technology for<br>Human Flourishing</h3>
+        <p class="impact-body">
+          Beyond corporate boardrooms and research labs, Preeti channels her expertise into a broader mission — building an innovation ecosystem that uplifts communities, empowers women, and ignites the potential of the next generation. Through NGO and startup incubation work, she creates pathways where technology becomes a vehicle for equity and opportunity.
+        </p>
+      </div>
+      <div class="impact-pillars">
+        <div class="pillar">
+          <span style="color:var(--gold);font-size:0.85rem;">Skills Development</span>
+          <div class="pillar-bar"></div>
+        </div>
+        <div class="pillar">
+          <span style="color:var(--gold);font-size:0.85rem;">Women Empowerment</span>
+          <div class="pillar-bar" style="animation-delay:1.7s"></div>
+        </div>
+        <div class="pillar">
+          <span style="color:var(--gold);font-size:0.85rem;">Technology Awareness</span>
+          <div class="pillar-bar" style="animation-delay:1.9s"></div>
+        </div>
+        <div class="pillar">
+          <span style="color:var(--gold);font-size:0.85rem;">Youth Innovation</span>
+          <div class="pillar-bar" style="animation-delay:2.1s"></div>
+        </div>
+        <div class="pillar">
+          <span style="color:var(--gold);font-size:0.85rem;">Social Upliftment</span>
+          <div class="pillar-bar" style="animation-delay:2.3s"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="impact-card reveal" style="transition-delay:0.15s">
+      <div class="impact-tag">Startup Ecosystem</div>
+      <h3 class="impact-title">Startup Incubation &amp; Mentorship</h3>
+      <p class="impact-body">Actively shaping the next generation of technology entrepreneurs through mentorship, incubation support, and innovation network building.</p>
+    </div>
+    <div class="impact-card reveal" style="transition-delay:0.25s">
+      <div class="impact-tag">NGO Leadership</div>
+      <h3 class="impact-title">Swarn Yug Foundation</h3>
+      <p class="impact-body">Driving community-level transformation through structured programs in skill development, women empowerment, and tech-enabled social upliftment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="contact-eyebrow">Let's Connect</p>
+  <h2 class="contact-heading">Ready to <em>Innovate</em><br>Together?</h2>
+  <p class="contact-sub">Open to collaborations in R&D, technology leadership, social entrepreneurship, and advisory roles.</p>
+  <div class="contact-links">
+    <a href="mailto:contact@preetivarshney.com" class="btn-gold"><span>Send a Message</span></a>
+    <a href="https://linkedin.com" class="btn-ghost" target="_blank">LinkedIn Profile</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Preeti Varshney. All rights reserved.</p>
+  <div class="footer-logo">P · V</div>
+  <p>R&D Director · Innovator · Impact Leader</p>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    setTimeout(() => {
+      ring.style.left = e.clientX + 'px';
+      ring.style.top = e.clientY + 'px';
+    }, 80);
+  });
+  document.querySelectorAll('a, button, .expertise-card, .award-item').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '18px';
+      cursor.style.height = '18px';
+      ring.style.width = '52px';
+      ring.style.height = '52px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '10px';
+      cursor.style.height = '10px';
+      ring.style.width = '36px';
+      ring.style.height = '36px';
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal, .reveal-left').forEach(el => observer.observe(el));
+
+  // Counter animation
+  const stats = document.querySelectorAll('.stat-num');
+  const counterObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const text = el.textContent;
+        const num = parseInt(text);
+        if (!isNaN(num)) {
+          let start = 0;
+          const duration = 1800;
+          const step = (timestamp) => {
+            if (!start) start = timestamp;
+            const progress = Math.min((timestamp - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.innerHTML = Math.floor(eased * num) + (text.includes('+') ? '<sup style="font-size:1.8rem">+</sup>' : '');
+            if (progress < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }
+        counterObs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  stats.forEach(s => counterObs.observe(s));
+
+  // Nav background on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+      nav.style.background = 'rgba(14,12,9,0.96)';
+      nav.style.backdropFilter = 'blur(12px)';
+      nav.style.borderBottom = '1px solid rgba(201,168,76,0.12)';
+    } else {
+      nav.style.background = '';
+      nav.style.backdropFilter = '';
+      nav.style.borderBottom = '';
+    }
+  });
+</script>
+</body>
+</html>
